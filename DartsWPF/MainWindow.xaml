@@ -13,7 +13,12 @@
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0">
             <Image x:Name="kep" Height="200" Width="200"></Image>
-            <Label  x:Name="nev"></Label>
+            <Label x:Name="nev"></Label>
+            <Label Content="Világbajnoki győzelmek:"></Label>
+            <TextBox x:Name="gyozelmek"></TextBox>
+            <Button Click="magamHozzaadasa" Content="Saját magam hozzáadása"></Button>
+            <Button Click="torles" Content="Törlés"></Button>
+            <Button Click="modosit" Content="Világbajnoki címek módosítása"></Button>
         </StackPanel>
         <DataGrid x:Name="dataGrid" SelectionChanged="kivalasztas" Grid.Column="1"></DataGrid>
     </Grid>

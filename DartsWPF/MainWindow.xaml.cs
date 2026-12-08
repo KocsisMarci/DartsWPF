@@ -1,5 +1,7 @@
-﻿using System.Net.Http;
+﻿using System.Drawing.Imaging;
+using System.Net.Http;
 using System.Net.Http.Json;
+using System.Runtime.CompilerServices;
 using System.Security.Policy;
 using System.Text;
 using System.Windows;
@@ -75,6 +77,62 @@ namespace DartsWPF
                         nev.Content = p.name;
             }
         
+        }
+
+
+        private async void magamHozzaadasa(object sender, RoutedEventArgs e) {
+            try
+            {
+                Player player = new Player(-1, "Kocsis Marcell", "2007-02-28", 0, "https://hu.wikipedia.org/wiki/The_Walking_Dead_(telev%C3%ADzi%C3%B3s_sorozat)", "https://static.wikia.nocookie.net/evans-city-quarentine/images/e/e2/Alpha_Mutant_Zombie.png/revision/latest?cb=20180512190050");
+                var t = await client.PostAsJsonAsync(url, player);
+
+                MessageBox.Show(await t.Content.ReadAsStringAsync());
+
+                LoadPlayers();
+            }
+
+            catch (Exception ex) {
+                MessageBox.Show($"{ex.Message}");
+            }
+        }
+
+
+        private async void torles(object sender, RoutedEventArgs e) {
+            try
+            {
+                if (dataGrid.SelectedItem is Player)
+                {
+                    Player player = (Player)dataGrid.SelectedItem;
+                    var t = await client.DeleteAsync(url + $"/{player.id}");
+                    LoadPlayers();
+                }
+            }
+
+            catch (Exception ex) {
+                MessageBox.Show($"{ex.Message}");
+            }
+        }
+
+
+        private async void modosit(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (dataGrid.SelectedItem is Player) {
+                    Player player = (Player)dataGrid.SelectedItem;
+
+                    Player thePlayer = new Player(player.id, player.name, player.birth_date,int.Parse(gyozelmek.Text), player.profile_url, player.image_url);
+                        
+                    var t = await client.PutAsJsonAsync(url + $"/{player.id}", thePlayer);
+                    LoadPlayers();
+                }
+
+            }
+
+
+            catch (Exception ex) {
+                MessageBox.Show($"{ex.Message}");
+            }
         }
     }
 }
